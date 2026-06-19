@@ -1,0 +1,26 @@
+[project]
+name = "vfm-policy"
+version = "0.1.0"
+description = "VFM Policy: Flow matching robot policies as lerobot plugins"
+requires-python = ">=3.10"
+dependencies = [
+    "lerobot @ git+https://github.com/zhigenzhao/lerobot.git@c41ee6737e60a3e06b5693cb548bdf2bec5adc28",
+    "vector-quantize-pytorch",
+    "flow_matching",
+    "einops",
+    "tyro",
+    "transformers>=4.30.0",
+]
+
+[project.optional-dependencies]
+libero = [
+    "hf-libero>=0.1.3,<0.2.0",
+    "transformers>=4.57.1,<5.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

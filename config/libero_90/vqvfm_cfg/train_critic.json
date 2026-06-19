@@ -1,0 +1,42 @@
+{
+    "dataset": {
+        "repo_id": "kelvinzhaozg/libero_90",
+        "video_backend": "torchcodec"
+    },
+    "policy": {
+        "type": "vqvfm_critic",
+        "repo_id": "vqvfm_cfg_vl_critic_libero_90_codebook_512",
+        "push_to_hub": false,
+        "private": false,
+        "device": "cuda",
+        "vqvae_repo_path": "outputs/train/vqvae_libero_90/checkpoints/last/pretrained_model",
+        "vfm_repo_path": "outputs/train/vqvfm_libero_90/checkpoints/last/pretrained_model",
+        "n_obs_steps": 2,
+        "horizon": 32,
+        "n_action_steps": 16,
+        "critic_d_model": 256,
+        "critic_n_heads": 4,
+        "critic_n_layers": 3,
+        "critic_dropout": 0.1,
+        "infonce_temperature": 0.1,
+        "neg_replace_prob": 0.3,
+        "critic_t_min": 0.3,
+        "critic_t_max": 1.0,
+        "temporal_neg_enabled": true,
+        "temporal_neg_min_offset": 16,
+        "temporal_neg_max_offset": 96,
+        "lr": 0.0001,
+        "weight_decay": 0.0001,
+        "normalization_mapping": {"VISUAL": "MEAN_STD", "STATE": "MIN_MAX", "ACTION": "MIN_MAX"},
+        "grad_clip_norm": 1.0
+    },
+    "steps": 100000,
+    "batch_size": 128,
+    "num_workers": 12,
+    "wandb": {
+        "enable": true,
+        "project": "libero_90_cfg_vl_critic",
+        "disable_artifact": true,
+        "notes": "VQVFM VL critic for CFG-trained VFM on libero 90 - horizon 32"
+    }
+}
