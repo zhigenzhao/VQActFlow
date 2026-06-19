@@ -1,6 +1,6 @@
-# VFM Policy
+# VQActFlow
 
-Variational Flow Matching (VQVFM) robot control policy implemented as a [LeRobot](https://github.com/huggingface/lerobot) plugin, with a contrastive feasibility critic for inference-time guidance. This is the minimal code release accompanying the paper, set up to reproduce the LIBERO-90 experiments.
+Variational Flow Matching robot control policy implemented as a [LeRobot](https://github.com/huggingface/lerobot) plugin, with a contrastive feasibility critic for inference-time guidance. This is the minimal code release accompanying the paper, set up to reproduce the LIBERO-90 experiments.
 
 VQVFM performs **Variational Flow Matching over a VQVAE codebook** (continuous ODE transport, categorical output). It is a two-stage policy: it requires a pre-trained **VQVAE action tokenizer** that discretizes continuous action sequences into codebook tokens. A standalone training policy is provided for this first stage.
 
@@ -13,8 +13,8 @@ VQVFM also supports **text-conditioned classifier-free guidance (CFG)**: a CLIP 
 Clone the repo:
 
 ```bash
-git clone https://github.com/zhigenzhao/VFM_Policy.git
-cd VFM_Policy
+git clone https://github.com/zhigenzhao/VQActFlow.git
+cd VQActFlow
 ```
 
 ### System dependencies
