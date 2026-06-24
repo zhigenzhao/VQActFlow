@@ -2,6 +2,19 @@
 
 Variational Flow Matching robot control policy implemented as a [LeRobot](https://github.com/huggingface/lerobot) plugin, with a contrastive feasibility critic for inference-time guidance. This is the minimal code release accompanying the paper, set up to reproduce the LIBERO-90 experiments.
 
+## Citation
+
+This codebase is the companion code release for our paper. If you find it useful in your research, please cite:
+
+```bibtex
+@misc{zhao2026vqactflow,
+  title        = {VQActFlow: Variational Flow Matching over a VQVAE Codebook for Robot Control},
+  author       = {Zhao, Zhigen},
+  year         = {2026},
+  howpublished = {\url{https://github.com/zhigenzhao/VQActFlow}},
+}
+```
+
 VQVFM performs **Variational Flow Matching over a VQVAE codebook** (continuous ODE transport, categorical output). It is a two-stage policy: it requires a pre-trained **VQVAE action tokenizer** that discretizes continuous action sequences into codebook tokens. A standalone training policy is provided for this first stage.
 
 VQVFM additionally supports **inference-time physics guidance** via a contrastive feasibility critic that steers the flow toward physically plausible code selections without retraining the VFM or VQVAE.
