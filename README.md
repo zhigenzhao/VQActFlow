@@ -7,11 +7,11 @@ Variational Flow Matching robot control policy implemented as a [LeRobot](https:
 This codebase is the companion code release for our paper. If you find it useful in your research, please cite:
 
 ```bibtex
-@misc{zhao2026vqactflow,
-  title        = {VQActFlow: Variational Flow Matching over a VQVAE Codebook for Robot Control},
-  author       = {Zhao, Zhigen},
-  year         = {2026},
-  howpublished = {\url{https://github.com/zhigenzhao/VQActFlow}},
+@article{zhao2026vqactflow,
+  title={VQActFlow: Vector-Quantized Action Mode Steering for Multi-Task Robot Manipulation},
+  author={Zhao, Zhigen and Leggiero, Mark and Chen, Yipu and Liu, Haoran and Wu, Yifan and Xue, Huishu and Zhan, Sirui and Zhao, Ye},
+  journal={arXiv preprint arXiv:2606.21600},
+  year={2026}
 }
 ```
 
