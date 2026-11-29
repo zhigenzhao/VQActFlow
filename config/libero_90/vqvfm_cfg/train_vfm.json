@@ -15,7 +15,7 @@
         "use_separate_rgb_encoder_per_camera": true,
         "spatial_softmax_num_keypoints": 32,
         "use_group_norm": true,
-        "n_obs_steps": 1,
+        "n_obs_steps": 2,
         "horizon": 32,
         "n_action_steps": 16,
         "hidden_size": 1024,
@@ -41,14 +41,14 @@
         "inject_state_into_adaln": false
     },
     "output_dir": "outputs/train/vqvfm_libero_90",
-    "steps": 750000,
-    "save_freq": 50000,
+    "steps": 500000,
+    "save_freq": 100000,
     "batch_size": 128,
     "num_workers": 12,
     "wandb": {
         "enable": true,
         "project": "libero_90_vfm_cfg",
         "disable_artifact": true,
-        "notes": "VQVFM with CFG text conditioning for libero 90 - horizon 32, DiT 12 layers, CLIP-B/32, n_obs_steps 2, 750k steps_0.0001 lr, larger dit, with processed dataset from kelvinzhaozg/libero_90"
+        "notes": "VQVFM with CFG text conditioning for libero 90 - horizon 32, DiT 12 layers, CLIP-B/32, n_obs_steps 2, 500k steps, lr 1e-4"
     }
 }

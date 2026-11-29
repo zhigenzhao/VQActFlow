@@ -53,9 +53,56 @@ GIT_LFS_SKIP_SMUDGE=1 pip install -e .
 GIT_LFS_SKIP_SMUDGE=1 pip install -e ".[libero]"
 ```
 
+## Pretrained checkpoints
+
+The LIBERO-90 checkpoints behind the VQActFlow rows of Table I in the paper are on the Hugging Face Hub:
+
+| Component | Repository |
+|---|---|
+| VQVAE action tokenizer | [`kelvinzhaozg/VQActFlow-LIBERO90-VQVAE`](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-VQVAE) |
+| VQActFlow policy (VFM) | [`kelvinzhaozg/VQActFlow-LIBERO90-Policy`](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy) |
+| Feasibility critic | [`kelvinzhaozg/VQActFlow-LIBERO90-Critic`](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Critic) |
+
+The policy references the VQVAE and the critic references both other repositories by Hub id, so no local paths need to be set. The training data is [`kelvinzhaozg/libero_90`](https://huggingface.co/datasets/kelvinzhaozg/libero_90).
+
+### Reproducing Table I (LIBERO-90)
+
+Each cell is 90 tasks × 20 episodes at evaluation seed 1000 (the lerobot default), with 128×128 observations:
+
+| CFG weight | Critic weight λ | Success rate (%) |
+|---|---|---|
+| 1.0 | 0 | 72.3 |
+| 1.0 | 1.0 | 74.3 |
+| 2.0 | 0 | 77.6 |
+| 2.0 | 1.0 | 80.5 |
+
+```bash
+# Without critic guidance (set --policy.cfg_guidance_weight to 1.0 or 2.0)
+python scripts/eval.py \
+  --policy.path=kelvinzhaozg/VQActFlow-LIBERO90-Policy \
+  --policy.cfg_guidance_weight=2.0 \
+  --env.type=libero --env.task=libero_90 \
+  --env.observation_height=128 --env.observation_width=128 \
+  --eval.n_episodes=20 --eval.batch_size=20 --rename_map='{}' \
+  --output_dir=outputs/eval/vqactflow_libero_90_w2
+
+# With critic guidance (λ = 1.0)
+python scripts/eval.py \
+  --policy.path=kelvinzhaozg/VQActFlow-LIBERO90-Policy \
+  --policy.cfg_guidance_weight=2.0 \
+  --policy.critic_repo_path=kelvinzhaozg/VQActFlow-LIBERO90-Critic \
+  --policy.guidance_weight_max=1.0 \
+  --env.type=libero --env.task=libero_90 \
+  --env.observation_height=128 --env.observation_width=128 \
+  --eval.n_episodes=20 --eval.batch_size=20 --rename_map='{}' \
+  --output_dir=outputs/eval/vqactflow_libero_90_w2_critic
+```
+
+The training configs under `config/libero_90/vqvfm_cfg/` match the released checkpoints. To train only a later stage, point it at the released earlier stage, e.g. `--policy.vqvae_repo_path=kelvinzhaozg/VQActFlow-LIBERO90-VQVAE` for Stage 2. For Stage 3, set both `--policy.vqvae_repo_path` and `--policy.vfm_repo_path`.
+
 ## Training
 
-All training is done through LeRobot's CLI. Policies are registered as plugins and discovered via the `--policy.discover_packages_path` CLI argument.
+Training runs through LeRobot's training entry point (Stage 3 through a thin wrapper, `scripts/train_critic.py`). Policies are registered as plugins and discovered via the `--policy.discover_packages_path` CLI argument.
 
 Training configs for LIBERO-90 are under `config/libero_90/vqvfm_cfg/`. The full pipeline is three stages:
 
@@ -84,10 +131,11 @@ The config's `vqvae_repo_path` field points to the Stage 1 checkpoint produced l
 An optional third stage trains a **feasibility critic** for inference-time guidance. The critic is trained contrastively on demonstrations using a frozen VQVAE and frozen VFM visual backbone.
 
 ```bash
-lerobot-train \
-  --config_path=config/libero_90/vqvfm_cfg/train_critic.json \
-  --policy.discover_packages_path=lerobot_policy_vqvfm_critic
+python scripts/train_critic.py \
+  --config_path=config/libero_90/vqvfm_cfg/train_critic.json
 ```
+
+Use `scripts/train_critic.py` rather than plain `lerobot-train` for this stage. The config enables same-episode temporal negatives (`temporal_neg_enabled`), which need the dataset wrapper and batch-key patch that the script installs. Under plain `lerobot-train` those negatives are skipped without an error, and the resulting critic differs from the released one.
 
 ### Text-conditioned VQVFM with classifier-free guidance (CFG)
 
